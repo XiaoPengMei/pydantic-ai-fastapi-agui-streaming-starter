@@ -5,10 +5,27 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pydantic-ai-fastapi-agui-streaming-starter"
 version = "0.1.0"
-description = "Scaffold for PydanticAI FastAPI AG-UI streaming starter."
+description = "Minimal FastAPI + PydanticAI starter for AG-UI style streaming events."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "fastapi>=0.135,<1",
+    "httpx>=0.28,<1",
+    "pydantic-ai-slim[ag-ui]>=1.73,<2",
+    "uvicorn>=0.42,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2,<2",
+    "pytest>=8.4,<10",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
